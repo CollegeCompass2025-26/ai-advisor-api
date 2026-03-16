@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-advisor-api
+    env: docker
+    dockerContext: .
+    dockerfilePath: Dockerfile
+    plan: free # or starter
+    envVars:
+      - key: GOOGLE_GEMINI_API_KEY
+        sync: false # Set this in Render dashboard
+      - key: AI_MODEL_NAME
+        value: gemini-1.5-flash
+      - key: BACKEND_CORS_ORIGINS
+        value: '["*"]'
